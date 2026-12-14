@@ -1,0 +1,6 @@
+{
+  "name": "Kamu Tidak Sendirian Lagi",
+  "description": "Ruang tenang bernuansa samudra biru navy untuk menemani kamu melewati panic attack, anxiety, overthinking, burnout, dan luka batin melalui suara ombak, permainan interaktif, serta kurasi buku dan lagu penyembuh.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

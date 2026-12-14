@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-hand: "Shadows Into Light Two", cursive;
+  --font-diary: "Mali", sans-serif;
+  --font-serif: "Shadows Into Light Two", cursive;
+  --font-sans: "Mali", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  html {
+    font-family: var(--font-diary);
+    font-weight: 300;
+    background-color: #88ccf7;
+    color: #0c2d54;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-hand {
+    font-family: var(--font-hand);
+    font-weight: 400;
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+  }
+
+  .font-diary {
+    font-family: var(--font-diary);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(235, 248, 255, 0.36) 55%, rgba(215, 240, 255, 0.46) 100%);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 14px 36px rgba(18, 72, 128, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .glass-inset {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(226, 244, 255, 0.44) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+
+@keyframes drawStroke {
+  0% {
+    stroke-dashoffset: 340;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes speakerShake {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(-2px, 1px) scale(1.02); }
+  40% { transform: translate(2px, -2px) scale(1.03); }
+  60% { transform: translate(-2px, -1px) scale(1.01); }
+  80% { transform: translate(2px, 2px) scale(1.02); }
+}
+
+@keyframes waveDrift {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(10px) translateY(-4px); }
+}
+
+@keyframes sparkleDrift {
+  0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.65; }
+  50% { transform: translateY(-7px) scale(1.1); opacity: 1; }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-draw-stroke {
+  stroke-dasharray: 340;
+  animation: drawStroke 2.2s ease-out forwards;
+}
+
+.animate-speaker-shake {
+  animation: speakerShake 0.14s linear infinite;
+}
+
+.animate-wave-drift {
+  animation: waveDrift 5s ease-in-out infinite;
+}
+
+.animate-sparkle-drift {
+  animation: sparkleDrift 3.4s ease-in-out infinite;
+}
+
+/* Bright sky glass scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #cbe9fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #67aee3;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d8fd1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-draw-stroke,
+  .animate-speaker-shake,
+  .animate-wave-drift,
+  .animate-sparkle-drift {
+    animation: none !important;
+  }
+}
